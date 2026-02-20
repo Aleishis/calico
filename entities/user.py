@@ -46,6 +46,25 @@ class User:
                  password=decrypt(row['password']))
                  for row in rows
         ]
+    
+    def get_user_by_account(account):
+        connection = get_connection()
+        cursor = connection.cursor(dictionary=True)
+        
+        query = "SELECT id, name, curp, account, password FROM user WHERE account = %s"
+        
+        cursor.execute(query, (account))
+        row = cursor.fetchone()
+        
+        if row is None:
+            return None
+        else:
+            return User(id=row['id'],
+                        name=row['name'],
+                        curp=decrypt(row['curp']),
+                        account=row['password'],
+                        password=decrypt(row['password'])
+                        )
 
 
 print(__name__)

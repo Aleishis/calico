@@ -20,18 +20,34 @@ def view_users():
         print(f"Password: {user.password}")
         
 
+def login():
+    account = input("Cuenta: ")
+    password = getpass("Password: ")
+    
+    user = User.get_user_by_account(account=account)
+    
+    if user and user.password == password:
+        return True
+    return False
+
+    #return user and user.password == password
 
 def main():
+    print("Inicio de sesion")
     
-    print("Seleccione una opcion del menu")
-    print("1.- Registrar un usuario")
-    print("2.- Consultar usuarios")
-    option = int(input())
-    
-    if option == 1:
-        register_user()
-    elif option == 2:
-        view_users()
+    if login():
+        
+        print("Seleccione una opcion del menu")
+        print("1.- Registrar un usuario")
+        print("2.- Consultar usuarios")
+        option = int(input())
+        
+        if option == 1:
+            register_user()
+        elif option == 2:
+            view_users()
+    else:
+        print("Credenciales no validas")
 
 if __name__ == "__main__":
     main()
