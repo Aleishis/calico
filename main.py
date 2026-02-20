@@ -1,0 +1,37 @@
+from entities.user import User
+from getpass import getpass
+
+def register_user():
+    name = input("Nombre: ")
+    account = input("Cuenta: ")
+    curp = input("CURP: ")
+    password = getpass("Password: ")
+    
+    User.insert(name, curp, account, password)
+
+def view_users():
+    users = User.get_users()
+    
+    for user in users:
+        print(f"-----------------------")
+        print(f"Nombre: {user.name}")
+        print(f"Cuenta: {user.account}")
+        print(f"Curp: {user.curp}")
+        print(f"Password: {user.password}")
+        
+
+
+def main():
+    
+    print("Seleccione una opcion del menu")
+    print("1.- Registrar un usuario")
+    print("2.- Consultar usuarios")
+    option = int(input())
+    
+    if option == 1:
+        register_user()
+    elif option == 2:
+        view_users()
+
+if __name__ == "__main__":
+    main()
