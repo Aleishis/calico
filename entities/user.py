@@ -13,21 +13,23 @@ class User:
         
     
     def insert(name:str, curp:str, account:str, password:str):
+
+            
         
-        connection = get_connection()
-        
-        cursor = connection.cursor()
-        
-        curp_encrypt = encrypt(curp)
-        password_encrypt = encrypt(password)
-        
-        query = "INSERT INTO users (name, account, password, curp) VALUES (%s,%s,%s,%s);"
-        cursor.execute(query, (name, account, password_encrypt, curp_encrypt))
-        
-        connection.commit()
-        
-        cursor.close()
-        connection.close()
+            connection = get_connection()
+            
+            cursor = connection.cursor()
+            
+            curp_encrypt = encrypt(curp)
+            password_encrypt = encrypt(password)
+            
+            query = "INSERT INTO users (name, account, password, curp) VALUES (%s,%s,%s,%s);"
+            cursor.execute(query, (name, account, password_encrypt, curp_encrypt))
+            
+            connection.commit()
+            
+            cursor.close()
+            connection.close()
         
     def get_users():
         connection = get_connection()
@@ -51,9 +53,9 @@ class User:
         connection = get_connection()
         cursor = connection.cursor(dictionary=True)
         
-        query = "SELECT id, name, curp, account, password FROM user WHERE account = %s"
+        query = "SELECT id, name, curp, account, password FROM users WHERE account = %s"
         
-        cursor.execute(query, (account))
+        cursor.execute(query, (account,))
         row = cursor.fetchone()
         
         if row is None:
@@ -65,6 +67,19 @@ class User:
                         account=row['password'],
                         password=decrypt(row['password'])
                         )
+
+
+
+def check_account(account):
+    connection = get_connection()
+    cursor = connection.cursor()
+    
+    query = "SELECT account FROM users WHERE account = %s"
+    
+    cursor.execute(query, (account,))
+    
+    return cursor.fetchone() is None
+        
 
 
 print(__name__)

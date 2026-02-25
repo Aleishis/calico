@@ -1,13 +1,17 @@
-from entities.user import User
+from entities.user import User, check_account
 from getpass import getpass
 
 def register_user():
     name = input("Nombre: ")
     account = input("Cuenta: ")
-    curp = input("CURP: ")
-    password = getpass("Password: ")
+
     
-    User.insert(name, curp, account, password)
+    if check_account(account):
+        curp = input("CURP: ")
+        password = getpass("Password: ")
+        User.insert(name, curp, account, password)
+        return "Registrado correctamente"
+    return "El usuario ya existe, no se pudo registrar"
 
 def view_users():
     users = User.get_users()
@@ -24,7 +28,7 @@ def login():
     account = input("Cuenta: ")
     password = getpass("Password: ")
     
-    user = User.get_user_by_account(account=account)
+    user = User.get_user_by_account(account)
     
     if user and user.password == password:
         return True
@@ -43,7 +47,7 @@ def main():
         option = int(input())
         
         if option == 1:
-            register_user()
+            print(register_user())
         elif option == 2:
             view_users()
     else:
