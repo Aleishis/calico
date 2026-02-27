@@ -15,4 +15,3 @@ def decrypt(ciphertext):
         encryptionKey = file.read()
     cipher = Fernet(encryptionKey)
     return cipher.decrypt(ciphertext).decode()
-

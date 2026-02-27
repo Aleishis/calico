@@ -1,3 +1,4 @@
 /persistance/db.py
 /encryptionKey.txt
 /venv
+/entities/__pycache__

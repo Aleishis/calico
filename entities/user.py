@@ -1,5 +1,6 @@
 from persistance.db import get_connection
 from security.crypto import encrypt, decrypt
+from entities.payment_method import Payment_Method
 
 class User:
     
@@ -10,12 +11,11 @@ class User:
         self.curp = curp
         self.account = account
         self.password =  password
+
         
     
     def insert(name:str, curp:str, account:str, password:str):
 
-            
-        
             connection = get_connection()
             
             cursor = connection.cursor()
@@ -67,7 +67,42 @@ class User:
                         account=row['password'],
                         password=decrypt(row['password'])
                         )
+    
+    def link_card(card_number,user_id, bank, payment_type):
+        connection = get_connection()
+        cursor = connection.cursor()
+        
+        query = "INSERT INTO payment_info (card_number, user_id, bank, payment_type) VALUES (%s,%s,%s,%s)"
+        
+        hash_card_number = encrypt(card_number)
 
+        cursor.execute(query, (hash_card_number, user_id, bank, payment_type))
+        
+        connection.commit()
+        
+        connection.close()
+        cursor.close()
+    
+    def get_cards(user_id):
+        
+        connection = get_connection()
+        cursor = connection.cursor()
+        
+        query = "SELECT from payment_info WHERE user_id = %s"
+        
+        cursor.execute(query, (user_id,))
+        
+        rows = cursor.fetchall()
+        
+        return [
+            Payment_Method(id=row["id"], 
+                 bank=row['bank'], 
+                 payment_type=row['payment_type'], 
+                 card_number=decrypt(row['card_number']))
+                 for row in rows
+        ]
+        
+        
 
 
 def check_account(account):
